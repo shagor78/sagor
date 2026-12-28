@@ -70,13 +70,13 @@ export function HeroSection({
       />
 
       <div className="relative mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-        <div className="relative grid items-stretch gap-10 lg:grid-cols-12 lg:gap-12">
+        <div className="relative grid items-stretch gap-10 lg:grid-cols-12 lg:items-end lg:gap-12">
           {/* Left Typographic Column */}
           <motion.div
             initial={{ opacity: 0, y: 12 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.45, ease: [0.16, 1, 0.3, 1] }}
-            className="relative z-10 flex flex-col justify-center lg:col-span-7"
+            className="relative z-10 flex flex-col justify-center lg:col-span-7 lg:pb-4"
           >
             {/* Mobile top area: crisp portrait sits visibly on the right while text stays sharp on the left */}
             <div className="relative lg:static">
@@ -206,16 +206,16 @@ export function HeroSection({
             initial={{ opacity: 0, scale: 0.985 }}
             animate={{ opacity: 1, scale: 1 }}
             transition={{ duration: 0.5, ease: [0.16, 1, 0.3, 1], delay: 0.08 }}
-            className="hidden flex-col items-center justify-center lg:col-span-5 lg:-mt-6 lg:flex lg:items-end"
+            className="hidden flex-col items-center justify-end lg:col-span-5 lg:flex lg:items-end"
           >
-            <div className="relative flex w-full max-w-[340px] flex-col items-center sm:max-w-[360px]">
+            <div className="relative flex w-full max-w-[340px] flex-col items-center sm:max-w-[360px] lg:max-w-[376px]">
               {!photoFailed && profile.photoUrl ? (
                 <img
                   src={profile.photoUrl}
                   alt={`${profile.fullName} — IT Support Engineer portrait`}
                   referrerPolicy="no-referrer"
                   onError={() => setPhotoFailed(true)}
-                  className="aspect-square w-full object-contain object-bottom"
+                  className="block aspect-square w-full object-contain object-bottom"
                 />
               ) : (
                 <div className="flex aspect-square w-full items-center justify-center rounded-2xl bg-gradient-to-br from-[#142B50] to-[#2457A6] text-5xl font-bold text-white">
@@ -227,7 +227,7 @@ export function HeroSection({
         </div>
 
         {/* Full-Width Verified Career Metrics Strip */}
-        <div className="relative z-10 mt-8 grid grid-cols-2 gap-6 border-t border-slate-200 pt-6 md:grid-cols-4 lg:mt-12 lg:pt-8 dark:border-slate-800">
+        <div className="relative z-10 mt-8 grid grid-cols-2 gap-6 border-t border-slate-200 pt-6 md:grid-cols-4 lg:mt-0 lg:pt-8 dark:border-slate-800">
           <div>
             <p className="font-mono text-2xl font-bold tabular-nums text-[#142B50] sm:text-3xl dark:text-white">
               {profile.yearsExperience}
